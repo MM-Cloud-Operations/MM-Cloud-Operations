@@ -3,15 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MM Cloud Operations | Enterprise Systems Consulting & Salesforce Architecture</title>
-  <meta name="description" content="MM Cloud Operations is an independent Salesforce architecture and systems advisory. We design CPQ and customer service systems, API/webhook integrations, and ITGC-compliant operations for growing SaaS and Fintech companies.">
-  <meta property="og:title" content="MM Cloud Operations | Enterprise Systems & Salesforce Architecture">
-  <meta property="og:description" content="Practitioner-led CRM, revenue, customer service, and integration advisory for high-growth SaaS and Fintech companies.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mmcloudops.com/">
-  <link rel="canonical" href="https://mmcloudops.com/">
+  
+  
+  
+  
+  
+  
+  
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="assets/site.css">
+  <style>@keyframes drawStroke {
+  0% {
+    stroke-dashoffset: var(--path-length);
+    opacity: 0.2;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes depthGlow {
+  0%, 100% {
+    filter: drop-shadow(0px 0px 0px rgba(37, 99, 235, 0));
+  }
+  50% {
+    filter: drop-shadow(0px 3px 6px rgba(37, 99, 235, 0.6));
+  }
+}
+
+.run-draw {
+  animation: drawStroke 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+             depthGlow 1.8s ease-in-out forwards;
+}
+</style>
   <script src="https://cdn.tailwindcss.com"></script>
   
   <style>
@@ -78,12 +105,9 @@
     @keyframes flowDown { 0% { top: 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .flow-dot { animation: none; opacity: 0; } }
   </style>
-</head>
-<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white">
-
-  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+<title>Enterprise Systems Consulting | MM Cloud Operations</title><meta name="description" content="Salesforce, revenue operations, integration and governance consulting for growing companies."><meta property="og:title" content="Enterprise Systems Consulting | MM Cloud Operations"><meta property="og:type" content="website"><link rel="canonical" href="https://mmcloudops.com/"></head><body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white"><header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="/" class="flex items-center space-x-3">
+      <a href="index.html" class="flex items-center space-x-3">
         <div class="w-14 h-14 bg-white border border-slate-200 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
           <svg class="w-11 h-11" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
@@ -100,16 +124,15 @@
         </div>
         <span class="text-xl font-bold tracking-tight text-slate-900">MM Cloud Operations</span>
       </a>
-      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
-        <a href="#about" class="hover:text-blue-600 transition">About Us</a>
-        <a href="#services" class="hover:text-blue-600 transition">Services</a>
-        <a href="#architecture" class="hover:text-blue-600 transition">Architecture</a>
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600"><a href="#about" class="hover:text-blue-600 transition">About Us</a>
+        <a href="services.html" class="hover:text-blue-600 transition">Services</a>
+        <a href="architecture.html" class="hover:text-blue-600 transition">Architecture</a>
         <!-- <a href="#ecosystem" class="hover:text-blue-600 transition">Ecosystem</a> -->
-        <a href="#packages" class="hover:text-blue-600 transition">Engagement Models</a>
-        <a href="/careers" class="hover:text-blue-600 transition">Careers</a>
+        <a href="engagement.html" class="hover:text-blue-600 transition">Engagement Models</a>
+        <a href="careers.html" class="hover:text-blue-600 transition">Careers</a>
       </nav>
       <div class="flex items-center gap-3">
-        <a href="/contact" class="inline-flex bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition duration-200 shadow-sm">
+        <a href="contact.html" class="inline-flex bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition duration-200 shadow-sm">
           Contact Us
         </a>
         <button id="mobileMenuBtn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-slate-300 text-slate-700" aria-label="Toggle menu">
@@ -123,68 +146,19 @@
       </div>
     </div>
 
-    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-6 py-4 space-y-3 text-sm font-medium text-slate-700">
-      <a href="#about" class="block hover:text-blue-600 transition">About Us</a>
-      <a href="#services" class="block hover:text-blue-600 transition">Services</a>
-      <a href="#architecture" class="block hover:text-blue-600 transition">Architecture</a>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-6 py-4 space-y-3 text-sm font-medium text-slate-700"><a href="#about" class="block hover:text-blue-600 transition">About Us</a>
+        <a href="services.html" class="block hover:text-blue-600 transition">Services</a>
+      <a href="architecture.html" class="block hover:text-blue-600 transition">Architecture</a>
       <!-- <a href="#ecosystem" class="block hover:text-blue-600 transition">Ecosystem</a> -->
-      <a href="#packages" class="block hover:text-blue-600 transition">Engagement Models</a>
-      <a href="/careers" class="block hover:text-blue-600 transition">Careers</a>
+      <a href="engagement.html" class="block hover:text-blue-600 transition">Engagement Models</a>
+      <a href="careers.html" class="block hover:text-blue-600 transition">Careers</a>
     </div>
-  </header>
-
-  <script>
-    (function () {
-      const btn = document.getElementById('mobileMenuBtn');
-      const menu = document.getElementById('mobileMenu');
-      const iconOpen = document.getElementById('iconOpen');
-      const iconClose = document.getElementById('iconClose');
-      btn.addEventListener('click', function () {
-        menu.classList.toggle('hidden');
-        iconOpen.classList.toggle('hidden');
-        iconClose.classList.toggle('hidden');
-      });
-    })();
-  </script>
-  <script src="assets/logo-animation.js"></script>
-  <script>
-    (function () {
-      // Keep the address bar clean on the homepage: clicking in-page nav
-      // links scrolls smoothly without appending #about, #services, etc.
-      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-        var targetId = link.getAttribute('href').slice(1);
-        if (!targetId) return;
-        link.addEventListener('click', function (e) {
-          var target = document.getElementById(targetId);
-          if (!target) return;
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          history.replaceState(null, '', window.location.pathname);
-        });
-      });
-
-      // If arriving here from another page (e.g. careers.html#about),
-      // scroll to the right section first, then clean the hash away.
-      if (window.location.hash) {
-        var initialTarget = document.getElementById(window.location.hash.slice(1));
-        if (initialTarget) {
-          setTimeout(function () {
-            initialTarget.scrollIntoView({ block: 'start' });
-            history.replaceState(null, '', window.location.pathname);
-          }, 0);
-        }
-      }
-    })();
-  </script>
-
-  <section class="relative py-20 md:py-28 bg-[#0B0F19] border-b border-slate-800 overflow-hidden">
+  </header><main><section class="relative py-20 md:py-28 bg-[#04101f] border-b border-slate-800 overflow-hidden"><style>#herocopy,#herocopy h1{font-family:"Segoe UI",Inter,Arial,sans-serif}@media (min-width:1024px){section:has(>#herobg){padding:12px 0!important}#bog{max-width:min(860px,calc((100vh - 150px) * .9))!important}#herocopy h1{font-size:min(60px,6.6vh,3.6vw)!important;line-height:1.1}#herocopy p{font-size:min(20px,2.2vh)!important;line-height:1.55;margin-bottom:min(32px,3vh)}}#herocopy a{white-space:nowrap}#herocopy div:has(>a){flex-wrap:wrap}#herocopy h1{text-shadow:0 3px 14px #000a}</style>
     <div class="absolute inset-0 pointer-events-none bg-[linear-gradient(to_right,#1e293b40_1px,transparent_1px),linear-gradient(to_bottom,#1e293b40_1px,transparent_1px)] bg-[size:4rem_4rem]" aria-hidden="true"></div>
     <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(55% 75% at 78% 50%, rgba(37,99,235,0.28), transparent 70%)" aria-hidden="true"></div>
-    <div class="hidden md:block absolute inset-y-0 right-0 w-1/2 pointer-events-none" aria-hidden="true">
-      <canvas id="heroNodeCanvas" class="w-full h-full"></canvas>
-    </div>
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
-      <div class="max-w-2xl">
+    <canvas id="herobg" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+    <div class="max-w-[1720px] mx-auto px-6 lg:px-16 relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.15fr)] gap-10 items-center">
+      <div id="herocopy" class="max-w-2xl min-w-0">
         <div class="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-400/30 rounded-full px-4 py-1.5 text-xs font-semibold text-blue-300 mb-6">
           <span>Enterprise Systems Advisory</span>
         </div>
@@ -192,10 +166,10 @@
           Enterprise Systems Consulting for Companies Outgrowing Their Setup
         </h1>
         <p class="text-lg sm:text-xl text-slate-300 leading-relaxed mb-8">
-          We fix the CRM, billing, and integration problems that quietly show up as your company grows — pricing and approval logic that stops working, support cases falling through the cracks, systems that fall out of sync, and audits that turn into scrambles. Built by senior architects, not a generalist agency.
+          We fix the CRM, billing, and integration problems that quietly show up as your company grows — pricing and approval logic that stops working, support cases falling through the cracks, systems that fall out of sync, and audits that turn into scrambles. Delivered by hands-on practitioners, with scope agreed up front.
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
-          <a href="/contact" class="bg-blue-600 hover:bg-blue-500 text-white text-center font-semibold px-6 py-3.5 rounded-lg transition duration-200 shadow-lg shadow-blue-600/30">
+          <a href="contact.html" class="bg-[#4c4bea] hover:bg-blue-500 text-white text-center font-semibold px-6 py-3.5 rounded-lg transition duration-200 shadow-lg shadow-blue-600/30">
             Get a Health Check
           </a>
           <a href="#about" class="border border-slate-600 hover:bg-slate-800 bg-transparent text-slate-200 text-center font-semibold px-6 py-3.5 rounded-lg transition duration-200">
@@ -203,358 +177,12 @@
           </a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="about" class="relative py-24 bg-slate-200/70 border-b border-slate-300 overflow-hidden">
-    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-300/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
-    <div class="max-w-7xl mx-auto px-6 relative">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
-        <div>
-          <div class="text-xs uppercase font-semibold text-blue-600 tracking-widest mb-3">Who We Are</div>
-          <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-6">Practitioner-Led. Not a Generalist Agency.</h2>
-          <p class="text-slate-600 leading-relaxed mb-4">
-            MM Cloud Operations is an independent systems advisory led by senior certified architects — not a large agency where your project gets handed off to whoever's available.
-          </p>
-          <p class="text-slate-600 leading-relaxed mb-8">
-            We specialize in one thing: making sure the CRM system your team relies on every day still works the way it should as your company grows.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="group flex items-center gap-3 bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-sm hover:-translate-y-0.5 hover:shadow-md hover:border-blue-300 transition duration-200">
-              <span class="w-9 h-9 shrink-0 rounded-lg bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition duration-200"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg></span>
-              <span class="text-sm font-semibold text-slate-700 leading-snug">Senior Architect on Every Project</span>
-            </div>
-            <div class="group flex items-center gap-3 bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-sm hover:-translate-y-0.5 hover:shadow-md hover:border-blue-300 transition duration-200">
-              <span class="w-9 h-9 shrink-0 rounded-lg bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition duration-200"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/></svg></span>
-              <span class="text-sm font-semibold text-slate-700 leading-snug">Fixed-Scope Pricing, No Surprise Bills</span>
-            </div>
-            <div class="group flex items-center gap-3 bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-sm hover:-translate-y-0.5 hover:shadow-md hover:border-blue-300 transition duration-200">
-              <span class="w-9 h-9 shrink-0 rounded-lg bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition duration-200"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg></span>
-              <span class="text-sm font-semibold text-slate-700 leading-snug">Enterprise-Grade Security</span>
-            </div>
-            <div class="group flex items-center gap-3 bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-sm hover:-translate-y-0.5 hover:shadow-md hover:border-blue-300 transition duration-200">
-              <span class="w-9 h-9 shrink-0 rounded-lg bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition duration-200"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
-              <span class="text-sm font-semibold text-slate-700 leading-snug">Clear, Documented Handoffs</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="relative">
-          <div class="absolute -inset-3 rounded-3xl bg-gradient-to-br from-blue-300/40 via-cyan-200/30 to-transparent blur-2xl pointer-events-none" aria-hidden="true"></div>
-          <div class="relative bg-white p-8 rounded-2xl border border-slate-200 shadow-xl">
-            <div class="absolute top-0 left-8 right-8 h-1 rounded-b-full bg-gradient-to-r from-blue-600 via-blue-400 to-cyan-400" aria-hidden="true"></div>
-            <div class="text-xs uppercase font-semibold text-blue-600 tracking-widest mb-1">Our Approach</div>
-            <h3 class="text-2xl font-bold text-slate-900 mb-6">How We Work</h3>
-            <div class="space-y-4">
-            <div class="tilt-card relative flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-5 overflow-hidden">
-              <span class="absolute top-2 right-4 text-4xl font-black text-slate-200/80 select-none" aria-hidden="true">01</span>
-              <span class="tilt-pop w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-blue-600 to-blue-500 text-white flex items-center justify-center shadow-md shadow-blue-600/25"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg></span>
-              <div class="relative pr-8">
-                <h4 class="font-semibold text-slate-900 text-base mb-1">Integrations Built the Right Way</h4>
-                <p class="text-sm text-slate-600 leading-relaxed">We connect your other systems to Salesforce without ever exposing your core data directly — so nothing breaks, and nothing's at risk.</p>
-              </div>
-            </div>
-            <div class="tilt-card relative flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-5 overflow-hidden">
-              <span class="absolute top-2 right-4 text-4xl font-black text-slate-200/80 select-none" aria-hidden="true">02</span>
-              <span class="tilt-pop w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-blue-600 to-blue-500 text-white flex items-center justify-center shadow-md shadow-blue-600/25"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg></span>
-              <div class="relative pr-8">
-                <h4 class="font-semibold text-slate-900 text-base mb-1">Audit-Ready by Design</h4>
-                <p class="text-sm text-slate-600 leading-relaxed">Every project follows IT governance best practices from day one. When audit season comes, you're ready — not scrambling.</p>
-              </div>
-            </div>
-            <div class="tilt-card relative flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-5 overflow-hidden">
-              <span class="absolute top-2 right-4 text-4xl font-black text-slate-200/80 select-none" aria-hidden="true">03</span>
-              <span class="tilt-pop w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-blue-600 to-blue-500 text-white flex items-center justify-center shadow-md shadow-blue-600/25"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg></span>
-              <div class="relative pr-8">
-                <h4 class="font-semibold text-slate-900 text-base mb-1">Built to Move the Numbers That Matter</h4>
-                <p class="text-sm text-slate-600 leading-relaxed">We prioritize the fixes that actually shorten your sales cycle, clear support case backlogs, and get your team out of manual data entry.</p>
-              </div>
-            </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="relative py-6 bg-[#0B0F19] border-b border-slate-800 overflow-hidden" aria-label="Capabilities">
-    <div class="absolute top-0 bottom-0 left-0 w-24 sm:w-40 bg-gradient-to-r from-[#0B0F19] to-transparent z-10 pointer-events-none"></div>
-    <div class="absolute top-0 bottom-0 right-0 w-24 sm:w-40 bg-gradient-to-l from-[#0B0F19] to-transparent z-10 pointer-events-none"></div>
-    <div class="trust-track">
-      <div class="flex items-center shrink-0"><div class="trust-group flex items-center gap-12 pr-12 shrink-0"><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Certified Salesforce Experts</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Salesforce CPQ &amp; Quote-to-Cash</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Customer Service &amp; Case Management</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Custom API &amp; Webhook Integrations</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Audit &amp; Compliance Ready</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">ITGC &amp; System Governance</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Contract &amp; Order Form Automation</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Revenue Operations</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Sales &amp; Service Operations</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Fixed-Scope Pricing</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span></div><div class="trust-group flex items-center gap-12 pr-12 shrink-0"><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Certified Salesforce Experts</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Salesforce CPQ &amp; Quote-to-Cash</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Customer Service &amp; Case Management</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Custom API &amp; Webhook Integrations</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Audit &amp; Compliance Ready</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">ITGC &amp; System Governance</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Contract &amp; Order Form Automation</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Revenue Operations</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Sales &amp; Service Operations</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Fixed-Scope Pricing</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span></div></div>
-      <div class="flex items-center shrink-0" aria-hidden="true"><div class="trust-group flex items-center gap-12 pr-12 shrink-0"><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Certified Salesforce Experts</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Salesforce CPQ &amp; Quote-to-Cash</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Customer Service &amp; Case Management</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Custom API &amp; Webhook Integrations</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Audit &amp; Compliance Ready</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">ITGC &amp; System Governance</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Contract &amp; Order Form Automation</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Revenue Operations</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Sales &amp; Service Operations</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Fixed-Scope Pricing</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span></div><div class="trust-group flex items-center gap-12 pr-12 shrink-0"><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Certified Salesforce Experts</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Salesforce CPQ &amp; Quote-to-Cash</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Customer Service &amp; Case Management</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Custom API &amp; Webhook Integrations</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Audit &amp; Compliance Ready</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">ITGC &amp; System Governance</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Contract &amp; Order Form Automation</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Revenue Operations</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Sales &amp; Service Operations</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span><span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-slate-300 whitespace-nowrap">Fixed-Scope Pricing</span><span class="w-1.5 h-1.5 rotate-45 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] shrink-0" aria-hidden="true"></span></div></div>
-    </div>
-  </section>
-
-  <section id="services" class="py-20 bg-slate-200/70 border-b border-slate-300">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <h2 class="text-3xl font-bold text-slate-900 tracking-tight mb-4">Our Services</h2>
-        <p class="text-slate-600">Specialized technical administration and systems engineering across revenue and customer service operations, built to handle high transactional volume.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div class="tilt-card bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
-          <div class="tilt-pop w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center font-bold text-lg mb-6 border border-blue-100">01</div>
-          <h3 class="text-xl font-semibold text-slate-900 mb-3">CRM Setup & Automation</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">We set up and maintain the day-to-day engine of your CRM environment — including Salesforce — covering system optimization, custom object schema design, and declarative administration.</p>
-        </div>
-        <div class="tilt-card bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
-          <div class="tilt-pop w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center font-bold text-lg mb-6 border border-blue-100">02</div>
-          <h3 class="text-xl font-semibold text-slate-900 mb-3">Customer Service & Case Management</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">We configure Email-to-Case, Omni-Channel routing, and case assignment rules in Salesforce Service Cloud, and set up Zendesk for teams that run support there, so requests reach the right team without manual triage.</p>
-        </div>
-        <div class="tilt-card bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
-          <div class="tilt-pop w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center font-bold text-lg mb-6 border border-blue-100">03</div>
-          <h3 class="text-xl font-semibold text-slate-900 mb-3">Revenue Operations</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">We set up product catalogs, pricing logic, and Quote-to-Cash processes across the platforms you run revenue through — including Salesforce CPQ and Zuora.</p>
-        </div>
-        <div class="tilt-card bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
-          <div class="tilt-pop w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center font-bold text-lg mb-6 border border-blue-100">04</div>
-          <h3 class="text-xl font-semibold text-slate-900 mb-3">Custom API & Webhook Pipelines</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">Connecting web portals and banking frontends directly to CRM backends using Boomi, secure Webhooks, and REST APIs.</p>
-        </div>
-        <div class="tilt-card bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
-          <div class="tilt-pop w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center font-bold text-lg mb-6 border border-blue-100">05</div>
-          <h3 class="text-xl font-semibold text-slate-900 mb-3">ITGC & System Governance</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">IT General Controls compliance and audit readiness, applied consistently across Salesforce, Zuora, and other CRM platforms.</p>
-        </div>
-        <div class="tilt-card bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
-          <div class="tilt-pop w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center font-bold text-lg mb-6 border border-blue-100">06</div>
-          <h3 class="text-xl font-semibold text-slate-900 mb-3">Contract & Order Form Automation</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">Order form and contract generation and workflow automation with Conga and Ironclad, tied to your quoting and approval process.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="architecture" class="relative py-24 bg-[#0B0F19] border-b border-slate-800 overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none bg-[linear-gradient(to_right,#1e293b40_1px,transparent_1px),linear-gradient(to_bottom,#1e293b40_1px,transparent_1px)] bg-[size:4rem_4rem]" aria-hidden="true"></div>
-    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(50% 70% at 82% 50%, rgba(37,99,235,0.22), transparent 70%)" aria-hidden="true"></div>
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
-        <div>
-          <div class="text-xs uppercase font-semibold text-cyan-300 tracking-widest mb-3">Reference Architecture</div>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-6">Connecting a Banking Platform to Salesforce, Without the Risk</h2>
-          <p class="text-slate-300 leading-relaxed mb-8">
-            A common scenario: a customer-facing banking platform needs to feed directly into Salesforce — without ever exposing its core database to outside systems. Here's the pattern we build:
-          </p>
-          <ul class="space-y-4 text-sm text-slate-300 mb-8">
-            <li class="flex items-start gap-3">
-              <span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 flex items-center justify-center"><svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
-              <span>Every new signup flows into Salesforce automatically, in real time.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 flex items-center justify-center"><svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
-              <span>Duplicate records are caught and merged automatically, so reps never work the same lead twice.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 flex items-center justify-center"><svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
-              <span>If anything in the pipeline breaks, our team is notified immediately — before it becomes the client's problem.</span>
-            </li>
-          </ul>
-          <div class="border-l-2 border-cyan-400 pl-4 text-slate-200 leading-relaxed">
-            The result: a fully automated intake process the team doesn't have to think about.
-          </div>
-        </div>
-
-        <div>
-          <div class="text-xs uppercase font-semibold text-slate-500 tracking-widest mb-5">How It's Built</div>
-          <div class="relative space-y-4">
-            <div class="absolute left-[19px] top-8 bottom-8 w-px bg-gradient-to-b from-blue-500/70 via-blue-400/40 to-cyan-400/70" aria-hidden="true">
-              <span class="flow-dot absolute -left-[3px] w-[7px] h-[7px] rounded-full bg-cyan-300 shadow-[0_0_12px_#22d3ee]"></span>
-            </div>
-          <div class="relative pl-14">
-            <div class="absolute left-0 top-4 w-10 h-10 rounded-full bg-[#0B0F19] border border-blue-400/50 text-cyan-300 font-bold text-sm flex items-center justify-center shadow-[0_0_18px_rgba(59,130,246,0.45)]">1</div>
-            <div class="tilt-card rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm p-5">
-              <div class="flex items-center justify-between gap-3 mb-2">
-                <h4 class="font-semibold text-white text-base">Signup Triggers a Webhook</h4>
-                <span class="shrink-0 text-[10px] font-semibold uppercase tracking-widest text-cyan-300 bg-cyan-400/10 border border-cyan-400/20 rounded-full px-2.5 py-1">Secure Webhook</span>
-              </div>
-              <p class="text-sm text-slate-400 leading-relaxed">The banking frontend fires a secure webhook the moment a new signup happens.</p>
-            </div>
-          </div>
-          <div class="relative pl-14">
-            <div class="absolute left-0 top-4 w-10 h-10 rounded-full bg-[#0B0F19] border border-blue-400/50 text-cyan-300 font-bold text-sm flex items-center justify-center shadow-[0_0_18px_rgba(59,130,246,0.45)]">2</div>
-            <div class="tilt-card rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm p-5">
-              <div class="flex items-center justify-between gap-3 mb-2">
-                <h4 class="font-semibold text-white text-base">Middleware Validates the Data</h4>
-                <span class="shrink-0 text-[10px] font-semibold uppercase tracking-widest text-cyan-300 bg-cyan-400/10 border border-cyan-400/20 rounded-full px-2.5 py-1">Validation Layer</span>
-              </div>
-              <p class="text-sm text-slate-400 leading-relaxed">The payload passes through a validation layer before it ever touches Salesforce directly.</p>
-            </div>
-          </div>
-          <div class="relative pl-14">
-            <div class="absolute left-0 top-4 w-10 h-10 rounded-full bg-[#0B0F19] border border-blue-400/50 text-cyan-300 font-bold text-sm flex items-center justify-center shadow-[0_0_18px_rgba(59,130,246,0.45)]">3</div>
-            <div class="tilt-card rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm p-5">
-              <div class="flex items-center justify-between gap-3 mb-2">
-                <h4 class="font-semibold text-white text-base">Salesforce Ingests &amp; Routes</h4>
-                <span class="shrink-0 text-[10px] font-semibold uppercase tracking-widest text-cyan-300 bg-cyan-400/10 border border-cyan-400/20 rounded-full px-2.5 py-1">Flow Automation</span>
-              </div>
-              <p class="text-sm text-slate-400 leading-relaxed">Flow automation picks up the validated record and routes it automatically — no manual entry required.</p>
-            </div>
-          </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Hidden until partner accounts are finalized. Uncomment to re-enable.
-  <section id="ecosystem" class="py-20 bg-[#0B0F19] text-white border-b border-slate-800/80 overflow-hidden relative">
-    
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none"></div>
-
-    <div class="absolute inset-0 bg-blue-600/5 blur-[140px] pointer-events-none"></div>
-
-    <div class="absolute top-0 bottom-0 left-0 w-32 bg-gradient-to-r from-[#0B0F19] to-transparent z-20 pointer-events-none"></div>
-    <div class="absolute top-0 bottom-0 right-0 w-32 bg-gradient-to-l from-[#0B0F19] to-transparent z-20 pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto px-6 relative z-10 mb-14 text-center">
-      <div class="inline-flex items-center space-x-2 bg-blue-950/60 border border-blue-800/50 rounded-full px-4 py-1 text-xs font-semibold text-blue-400 mb-3 backdrop-blur-sm">
-        <span>Supported Technology Stack</span>
-      </div>
-      <h2 class="text-3xl font-extrabold tracking-tight text-white">Our Partner & Platform Ecosystem</h2>
-      <p class="text-slate-400 text-sm mt-3 max-w-xl mx-auto">Including the full Salesforce platform — core CRM, Flow automation, and CPQ for Quote-to-Cash.</p>
-    </div>
-
-    <div class="relative z-10">
-
-      <div class="flex overflow-hidden relative">
-        <div class="animate-marquee-left flex items-center gap-20">
-
-          <div class="flex flex-col items-center gap-4 shrink-0 opacity-80 hover:opacity-100 transition duration-300 group">
-            <img src="assets/logos/salesforce.svg" alt="Salesforce" class="h-14 w-auto group-hover:scale-110 transition duration-300">
-            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Salesforce</span>
-          </div>
-          <div class="flex flex-col items-center gap-4 shrink-0 opacity-80 hover:opacity-100 transition duration-300 group">
-            <img src="assets/logos/conga.svg" alt="Conga" class="h-12 w-auto group-hover:scale-110 transition duration-300">
-            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Conga</span>
-          </div>
-          <div class="flex flex-col items-center gap-4 shrink-0 opacity-80 hover:opacity-100 transition duration-300 group">
-            <img src="assets/logos/zapier.svg" alt="Zapier" class="h-14 w-auto group-hover:scale-110 transition duration-300">
-            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Zapier</span>
-          </div>
-          <div class="flex flex-col items-center gap-4 shrink-0 opacity-80 hover:opacity-100 transition duration-300 group">
-            <img src="assets/logos/make.svg" alt="Make.com" class="h-14 w-auto group-hover:scale-110 transition duration-300">
-            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Make.com</span>
-          </div>
-          <div class="flex flex-col items-center gap-4 shrink-0 opacity-80 hover:opacity-100 transition duration-300 group">
-            <img src="assets/logos/retool.svg" alt="Retool" class="h-14 w-auto group-hover:scale-110 transition duration-300">
-            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Retool</span>
-          </div>
-          <div class="flex flex-col items-center gap-4 shrink-0 opacity-80 hover:opacity-100 transition duration-300 group">
-            <img src="assets/logos/leandata.svg" alt="LeanData" class="h-12 w-auto group-hover:scale-110 transition duration-300">
-            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">LeanData</span>
-          </div>
-          <div class="flex flex-col items-center gap-4 shrink-0 opacity-80 hover:opacity-100 transition duration-300 group">
-            <img src="assets/logos/outreach.svg" alt="Outreach" class="h-12 w-auto group-hover:scale-110 transition duration-300">
-            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Outreach</span>
-          </div>
-
-          <div class="flex flex-col items-center gap-4 shrink-0 opacity-80 hover:opacity-100 transition duration-300 group">
-            <img src="assets/logos/salesforce.svg" alt="Salesforce" class="h-14 w-auto group-hover:scale-110 transition duration-300">
-            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Salesforce</span>
-          </div>
-          <div class="flex flex-col items-center gap-4 shrink-0 opacity-80 hover:opacity-100 transition duration-300 group">
-            <img src="assets/logos/conga.svg" alt="Conga" class="h-12 w-auto group-hover:scale-110 transition duration-300">
-            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Conga</span>
-          </div>
-          <div class="flex flex-col items-center gap-4 shrink-0 opacity-80 hover:opacity-100 transition duration-300 group">
-            <img src="assets/logos/zapier.svg" alt="Zapier" class="h-14 w-auto group-hover:scale-110 transition duration-300">
-            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Zapier</span>
-          </div>
-          <div class="flex flex-col items-center gap-4 shrink-0 opacity-80 hover:opacity-100 transition duration-300 group">
-            <img src="assets/logos/make.svg" alt="Make.com" class="h-14 w-auto group-hover:scale-110 transition duration-300">
-            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Make.com</span>
-          </div>
-          <div class="flex flex-col items-center gap-4 shrink-0 opacity-80 hover:opacity-100 transition duration-300 group">
-            <img src="assets/logos/retool.svg" alt="Retool" class="h-14 w-auto group-hover:scale-110 transition duration-300">
-            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Retool</span>
-          </div>
-          <div class="flex flex-col items-center gap-4 shrink-0 opacity-80 hover:opacity-100 transition duration-300 group">
-            <img src="assets/logos/leandata.svg" alt="LeanData" class="h-12 w-auto group-hover:scale-110 transition duration-300">
-            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">LeanData</span>
-          </div>
-          <div class="flex flex-col items-center gap-4 shrink-0 opacity-80 hover:opacity-100 transition duration-300 group">
-            <img src="assets/logos/outreach.svg" alt="Outreach" class="h-12 w-auto group-hover:scale-110 transition duration-300">
-            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Outreach</span>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-  -->
-
-  <section id="packages" class="py-20 bg-slate-200/70 border-b border-slate-300">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <div class="text-xs uppercase font-semibold text-blue-600 tracking-wider mb-2">Flexible Structures</div>
-        <h2 class="text-3xl font-bold text-slate-900 tracking-tight mb-4">Engagement Models</h2>
-        <p class="text-slate-600">Targeted project execution or long-term system administration tailored for your enterprise growth rate.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="tilt-card bg-white border border-slate-200 p-8 rounded-2xl flex flex-col justify-between shadow-sm">
-          <div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Systems Audit</h3>
-            <p class="text-slate-500 text-xs mb-6">Comprehensive review of your current Salesforce org, security controls, and technical debt.</p>
-            <div class="text-3xl font-bold text-slate-900 mb-6">Fixed Fee</div>
-            <ul class="space-y-3 text-sm text-slate-700 mb-8">
-              <li class="flex items-center"><span class="text-blue-600 mr-2">✓</span> Security & Access Governance Check</li>
-              <li class="flex items-center"><span class="text-blue-600 mr-2">✓</span> Automation Health Assessment</li>
-              <li class="flex items-center"><span class="text-blue-600 mr-2">✓</span> Prioritized Remediation Roadmap</li>
-            </ul>
-          </div>
-          <a href="/contact" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-center font-semibold py-3 rounded-lg transition border border-slate-300">Request Audit</a>
-        </div>
-        <div class="tilt-card bg-white border-2 border-blue-600 p-8 rounded-2xl flex flex-col justify-between relative shadow-md">
-          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Most Popular</div>
-          <div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Integration Sprint</h3>
-            <p class="text-slate-500 text-xs mb-6">Dedicated project execution for CPQ builds, Service Cloud setup, Webhook integrations, or data pipelines.</p>
-            <div class="text-3xl font-bold text-slate-900 mb-6">Project Based</div>
-            <ul class="space-y-3 text-sm text-slate-700 mb-8">
-              <li class="flex items-center"><span class="text-blue-600 mr-2">✓</span> End-to-End Architecture & Build</li>
-              <li class="flex items-center"><span class="text-blue-600 mr-2">✓</span> Custom Webhook / API Engineering</li>
-              <li class="flex items-center"><span class="text-blue-600 mr-2">✓</span> User Acceptance Testing & Deployment</li>
-            </ul>
-          </div>
-          <a href="/contact" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center font-semibold py-3 rounded-lg transition">Start Project</a>
-        </div>
-        <div class="tilt-card bg-white border border-slate-200 p-8 rounded-2xl flex flex-col justify-between shadow-sm">
-          <div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Managed Partner</h3>
-            <p class="text-slate-500 text-xs mb-6">Ongoing senior architectural oversight, maintenance, and strategic revenue and service operations support.</p>
-            <div class="text-3xl font-bold text-slate-900 mb-6">Monthly Retainer</div>
-            <ul class="space-y-3 text-sm text-slate-700 mb-8">
-              <li class="flex items-center"><span class="text-blue-600 mr-2">✓</span> Dedicated Systems Administration</li>
-              <li class="flex items-center"><span class="text-blue-600 mr-2">✓</span> Priority Issue Resolution</li>
-              <li class="flex items-center"><span class="text-blue-600 mr-2">✓</span> Monthly Release Management</li>
-            </ul>
-          </div>
-          <a href="/contact" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-center font-semibold py-3 rounded-lg transition border border-slate-300">Explore Retainer</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-20 bg-[#0B0F19] border-t border-slate-800 text-center">
-    <div class="max-w-4xl mx-auto px-6">
-      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Ready to Modernize Your Enterprise Cloud Stack?</h2>
-      <p class="text-slate-400 mb-8 text-lg">Connect directly with our lead architects to review your custom requirements.</p>
-      <a href="/contact" class="inline-flex bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded-lg transition duration-200 shadow-md shadow-blue-600/20">
-        Initiate System Inquiry
-      </a>
-    </div>
-  </section>
-
-  <footer class="bg-slate-900 border-t border-slate-800 pt-16 pb-12 text-slate-400 text-sm">
+    <div class="relative min-w-0 flex flex-col items-center"><canvas id="bog" class="w-full" style="max-width:860px" role="img" aria-label="We help you build, optimise and grow: foundation blocks connect, improvements sit on top, and the blocks form a growth chart"></canvas></div>
+</div>
+  </section><div id="about" class="py-20 border-b border-slate-200 scroll-mt-20 bg-white"><div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center"><div class=""><h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">An Independent Systems Consultancy</h2><p class="text-slate-600 leading-relaxed mb-4">MM Cloud Operations helps growing companies whose CRM, billing and service processes no longer match how they work. A process that suited twenty people often breaks at two hundred: quotes need manual checks, records disagree between systems, and reporting depends on spreadsheets.</p><p class="text-slate-600 leading-relaxed mb-4">We look at the whole path from first enquiry to quote, order, billing and support, rather than treating each tool separately. That lets us fix the cause of a problem instead of adding another workaround.</p><p class="text-slate-600 leading-relaxed mb-4">We are practitioner-led and independent. The people who scope your work stay close to the build, and recommendations follow your requirements, not a licence target.</p><div class="grid sm:grid-cols-2 gap-6 mt-6"><div><h4 class="font-semibold text-slate-900 mb-3">How We Engage</h4><ul class="space-y-2 text-sm text-slate-600 list-disc pl-5"><li>Written scope before work starts</li><li>Regular working demonstrations</li><li>Changes approved before they are built</li></ul></div><div><h4 class="font-semibold text-slate-900 mb-3">What You Keep</h4><ul class="space-y-2 text-sm text-slate-600 list-disc pl-5"><li>Configuration and design records</li><li>Test scenarios and results</li><li>Administrator handover notes</li></ul></div></div></div><div><img src="assets/img/ac7626fcc9.webp" alt="Your business connected to sales, billing, customer service and integrations" loading="lazy" class="w-full aspect-[3/2] object-cover rounded-2xl border border-slate-200 shadow-sm"></div></div></div><div id="industries" class="py-20 border-b border-slate-200 scroll-mt-20 bg-slate-200/70"><div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center"><div class="lg:order-2"><h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">Industries We Serve</h2><p class="text-slate-600 leading-relaxed mb-4">Our focus is businesses with recurring revenue, controlled processes and several connected systems. The same platform behaves very differently depending on how you sell, what you must evidence and who supports your customers.</p><p class="text-slate-600 leading-relaxed mb-4">If your sector is not listed, the question is whether these problems sound familiar. We start from your process rather than a template.</p><div class="grid sm:grid-cols-2 gap-6 mt-6"><div><h4 class="font-semibold text-slate-900 mb-3">Software and SaaS</h4><ul class="space-y-2 text-sm text-slate-600 list-disc pl-5"><li>Subscription pricing and bundles</li><li>Upgrades, amendments and renewals</li><li>Support linked to entitlements</li></ul></div><div><h4 class="font-semibold text-slate-900 mb-3">Fintech</h4><ul class="space-y-2 text-sm text-slate-600 list-disc pl-5"><li>Controlled customer onboarding data</li><li>Access reviews and change records</li><li>Monitored platform integrations</li></ul></div><div><h4 class="font-semibold text-slate-900 mb-3">B2B Services</h4><ul class="space-y-2 text-sm text-slate-600 list-disc pl-5"><li>Quote and order form automation</li><li>Handover from sales to delivery</li><li>Case ownership and escalation</li></ul></div></div></div><div><img src="assets/img/eac207d02d.webp" alt="Robots around a meeting table viewing a screen: your business process linked to Software and SaaS, Fintech and B2B Services" loading="lazy" class="w-full aspect-[3/2] object-cover rounded-2xl border border-slate-200 shadow-sm"></div></div></div><section class="py-20 bg-[#0B0F19] text-center px-6"><h2 class="text-3xl font-bold text-white mb-4">Discuss Your Systems</h2><p class="text-slate-400 mb-8">Tell us what is not working and what you need it to do.</p><a href="contact.html" class="inline-flex bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded-lg">Contact Us</a></section></main><footer class="bg-slate-900 border-t border-slate-800 pt-16 pb-12 text-slate-400 text-sm">
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
       <div class="lg:col-span-2 space-y-4">
-        <a href="/" class="flex items-center space-x-3">
+        <a href="https://mmcloudops.com/" class="flex items-center space-x-3">
           <svg class="w-9 h-9 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M 4 22 H 10 L 15 12 L 20 28 L 25 12 L 30 28 L 35 18 H 40"
@@ -569,7 +197,7 @@
           <span class="text-lg font-bold tracking-tight text-white">MM Cloud Operations</span>
         </a>
         <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
-          Independent enterprise systems and Salesforce architectural advisory. We engineer scalable revenue and customer service operations, API integrations, and ITGC-compliant systems.
+          Independent enterprise systems and Salesforce consulting. We help growing companies improve revenue and customer service operations, connect their systems and strengthen IT controls.
         </p>
         <div class="text-xs text-slate-300 font-medium">
           Direct Contact: <a href="mailto:info@mmcloudops.com" class="text-blue-400 hover:underline">info@mmcloudops.com</a>
@@ -578,320 +206,156 @@
       <div>
         <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Navigation</h4>
         <ul class="space-y-2.5 text-xs">
+          
           <li><a href="#about" class="hover:text-white transition">About Us</a></li>
-          <li><a href="#services" class="hover:text-white transition">Services</a></li>
-          <li><a href="#architecture" class="hover:text-white transition">Architecture Proof</a></li>
+          <li><a href="services.html" class="hover:text-white transition">Services</a></li>
+          <li><a href="architecture.html" class="hover:text-white transition">Architecture</a></li>
           <!-- <li><a href="#ecosystem" class="hover:text-white transition">Partner Ecosystem</a></li> -->
-          <li><a href="#packages" class="hover:text-white transition">Engagement Models</a></li>
-          <li><a href="/careers" class="hover:text-white transition">Careers</a></li>
-          <li><a href="/contact" class="hover:text-white transition">Contact Us</a></li>
+          <li><a href="engagement.html" class="hover:text-white transition">Engagement Models</a></li>
+          <li><a href="https://mmcloudops.com/careers" class="hover:text-white transition">Careers</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
         </ul>
       </div>
       <div>
         <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Services</h4>
         <ul class="space-y-2.5 text-xs">
-          <li><a href="/contact" class="hover:text-white transition">Salesforce Administration</a></li>
-          <li><a href="/contact" class="hover:text-white transition">Customer Service & Case Management</a></li>
-          <li><a href="/contact" class="hover:text-white transition">Salesforce CPQ Engineering</a></li>
-          <li><a href="/contact" class="hover:text-white transition">API & Webhook Integration</a></li>
-          <li><a href="/contact" class="hover:text-white transition">ITGC & Governance Audit</a></li>
-          <li><a href="/contact" class="hover:text-white transition">Contract & Order Form Automation</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Salesforce Administration</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Customer Service & Case Management</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Salesforce CPQ Engineering</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">API & Webhook Integration</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">ITGC & Governance Audit</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Contract & Order Form Automation</a></li>
         </ul>
       </div>
       <div>
         <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Engagement</h4>
         <ul class="space-y-2.5 text-xs">
-          <li><a href="/contact" class="hover:text-white transition">Fixed-Fee System Audit</a></li>
-          <li><a href="/contact" class="hover:text-white transition">Project Integration Sprint</a></li>
-          <li><a href="/contact" class="hover:text-white transition">Managed Partner Retainer</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Fixed-Fee System Audit</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Project Integration Sprint</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Managed Partner Retainer</a></li>
         </ul>
       </div>
     </div>
-    <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
+    <div class="max-w-7xl mx-auto px-6 pb-6 flex flex-wrap gap-6 text-xs font-semibold text-slate-300"><a class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-slate-700 text-slate-300 hover:text-white hover:bg-blue-600 hover:border-blue-600 transition" aria-label="MM Cloud Operations on LinkedIn" title="LinkedIn" target="_blank" rel="noopener" href="https://www.linkedin.com/company/mm-cloud-ops"><svg class="w-5 h-5" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg></a><a class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-slate-700 text-slate-300 hover:text-white hover:bg-blue-600 hover:border-blue-600 transition" aria-label="MM Cloud Operations on X" title="X" target="_blank" rel="noopener" href="https://x.com/mmcloud_ops"><svg class="w-5 h-5" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg></a><a class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-slate-700 text-slate-300 hover:text-white hover:bg-blue-600 hover:border-blue-600 transition" aria-label="MM Cloud Operations on Instagram" title="Instagram" target="_blank" rel="noopener" href="https://www.instagram.com/mmcloudoperations"><svg class="w-5 h-5" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></div><div class="max-w-7xl mx-auto px-6 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
       <div>&copy; 2026 MM Cloud Operations. All rights reserved.</div>
-      <div>Enterprise Security & Data Confidentiality Assured.</div>
+      <div>Practitioner-led and independent. <a href="privacy.html" class="underline hover:text-white ml-2">Privacy Policy</a></div>
     </div>
     <div class="max-w-7xl mx-auto px-6 pt-5 text-center text-[11px] leading-relaxed text-slate-500">
       All product names mentioned are trademarks of their respective owners. MM Cloud Operations is an independent consultancy, not affiliated with, sponsored by, or endorsed by them.
     </div>
-  </footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script>
-    // Glowing data globe: depth-faded dots, arcs between hub systems, light pulses travelling along them.
+  </footer><script>
     (function () {
-      var canvas = document.getElementById('heroNodeCanvas');
-      if (!canvas || !window.THREE || !canvas.clientWidth || !canvas.clientHeight) return;
-      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      var renderer;
-      try {
-        renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-      } catch (e) { return; }
-      var PR = Math.min(window.devicePixelRatio || 1, 2);
-      renderer.setPixelRatio(PR);
-      renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
-      renderer.setClearColor(0x000000, 0);
-
-      var scene = new THREE.Scene();
-      var CAM = 22, R = 5, NEAR = CAM - R, FAR = CAM + R;
-      var camera = new THREE.PerspectiveCamera(40, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
-      camera.position.z = CAM;
-
-      var globe = new THREE.Group();
-      scene.add(globe);
-
-      // Soft atmospheric glow behind the globe
-      var gc = document.createElement('canvas'); gc.width = gc.height = 256;
-      var gx = gc.getContext('2d'), gr = gx.createRadialGradient(128, 128, 20, 128, 128, 128);
-      gr.addColorStop(0, 'rgba(59,130,246,0.55)'); gr.addColorStop(0.45, 'rgba(37,99,235,0.18)'); gr.addColorStop(1, 'rgba(37,99,235,0)');
-      gx.fillStyle = gr; gx.fillRect(0, 0, 256, 256);
-      var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(gc), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
-      glow.scale.set(19, 19, 1); glow.position.z = -3;
-      scene.add(glow);
-
-      // Faint body so the globe reads as a solid volume
-      var body = new THREE.Mesh(new THREE.SphereGeometry(R * 0.985, 48, 32),
-        new THREE.MeshBasicMaterial({ color: 0x0a1330, transparent: true, opacity: 0.6, depthWrite: false }));
-      body.renderOrder = -1;
-      globe.add(body);
-
-      // Shared depth-fade: nearer to camera = brighter and bigger
-      var depthGLSL = 'float k = clamp(1.0 - (d - uNear) / (uFar - uNear), 0.0, 1.0);';
-      function pointMat() {
-        return new THREE.ShaderMaterial({
-          uniforms: { pr: { value: PR }, uNear: { value: NEAR }, uFar: { value: FAR } },
-          vertexShader: 'attribute vec3 aColor; attribute float aSize; attribute float aAlpha; uniform float pr, uNear, uFar; varying vec3 vC; varying float vA;' +
-            'void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); float d = -mv.z; ' + depthGLSL +
-            ' vA = (0.1 + 0.9 * k) * aAlpha; vC = aColor; gl_PointSize = aSize * pr * (22.0 / d) * (0.7 + 0.5 * k); gl_Position = projectionMatrix * mv; }',
-          fragmentShader: 'varying vec3 vC; varying float vA; void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard; gl_FragColor = vec4(vC, pow(1.0 - r, 1.5) * vA); }',
-          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
-        });
-      }
-      function lineMat(color, op) {
-        return new THREE.ShaderMaterial({
-          uniforms: { uNear: { value: NEAR }, uFar: { value: FAR }, uColor: { value: new THREE.Color(color) }, uOp: { value: op } },
-          vertexShader: 'attribute float aT; uniform float uNear, uFar, uOp; varying float vA;' +
-            'void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); float d = -mv.z; ' + depthGLSL +
-            ' vA = (0.06 + 0.94 * k) * uOp * (0.3 + 0.7 * sin(3.14159 * aT)); gl_Position = projectionMatrix * mv; }',
-          fragmentShader: 'uniform vec3 uColor; varying float vA; void main(){ gl_FragColor = vec4(uColor, vA); }',
-          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
-        });
-      }
-      function makePoints(pos, col, size, alpha) {
-        var g = new THREE.BufferGeometry();
-        g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-        g.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
-        g.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
-        g.setAttribute('aAlpha', new THREE.BufferAttribute(alpha, 1));
-        var o = new THREE.Points(g, pointMat());
-        o.frustumCulled = false;
-        return o;
-      }
-
-      // Surface dots (Fibonacci lattice)
-      var N = 900, golden = Math.PI * (3 - Math.sqrt(5));
-      var dp = new Float32Array(N * 3), dc = new Float32Array(N * 3), ds = new Float32Array(N), da = new Float32Array(N);
-      var unit = [];
-      for (var i = 0; i < N; i++) {
-        var y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), th = golden * i;
-        var ux = Math.cos(th) * rad, uy = y, uz = Math.sin(th) * rad;
-        unit.push([ux, uy, uz]);
-        dp[i * 3] = ux * R; dp[i * 3 + 1] = uy * R; dp[i * 3 + 2] = uz * R;
-        var v = 0.75 + Math.random() * 0.25;
-        dc[i * 3] = 0.30 * v; dc[i * 3 + 1] = 0.55 * v; dc[i * 3 + 2] = 1.0 * v;
-        ds[i] = 1.4 + Math.random() * 1.2; da[i] = 0.55;
-      }
-      globe.add(makePoints(dp, dc, ds, da));
-
-      // Hub systems: bright nodes with a soft halo
-      var H = 12, hubs = [];
-      for (var h = 0; h < H; h++) hubs.push(unit[Math.floor(((h + 0.5) / H) * N)]);
-      var hp = new Float32Array(H * 6), hc = new Float32Array(H * 6), hs = new Float32Array(H * 2), ha = new Float32Array(H * 2);
-      for (var h2 = 0; h2 < H; h2++) {
-        for (var q = 0; q < 2; q++) {
-          var o = (h2 * 2 + q);
-          hp[o * 3] = hubs[h2][0] * R; hp[o * 3 + 1] = hubs[h2][1] * R; hp[o * 3 + 2] = hubs[h2][2] * R;
-          var cy = h2 % 3 === 0;
-          hc[o * 3] = cy ? 0.13 : 0.55; hc[o * 3 + 1] = cy ? 0.83 : 0.75; hc[o * 3 + 2] = cy ? 0.93 : 1.0;
-          hs[o] = q === 0 ? 8 : 26; ha[o] = q === 0 ? 1 : 0.22;
-        }
-      }
-      globe.add(makePoints(hp, hc, hs, ha));
-
-      // Arcs between hubs, lifted off the surface
-      var S = 40, arcs = [];
-      function slerp(a, b, t, om) {
-        var s1 = Math.sin((1 - t) * om) / Math.sin(om), s2 = Math.sin(t * om) / Math.sin(om);
-        return [a[0] * s1 + b[0] * s2, a[1] * s1 + b[1] * s2, a[2] * s1 + b[2] * s2];
-      }
-      [3, 5].forEach(function (step) {
-        for (var a = 0; a < H; a++) {
-          var A = hubs[a], B = hubs[(a + step) % H];
-          var dot = Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2]));
-          var om = Math.acos(dot);
-          if (om < 0.5 || om > 3.0) continue;
-          var pts = new Float32Array((S + 1) * 3), lift = 0.1 + 0.28 * (om / Math.PI);
-          for (var t = 0; t <= S; t++) {
-            var f = t / S, p = slerp(A, B, f, om), r = R * (1 + lift * Math.sin(Math.PI * f));
-            pts[t * 3] = p[0] * r; pts[t * 3 + 1] = p[1] * r; pts[t * 3 + 2] = p[2] * r;
-          }
-          arcs.push(pts);
-        }
-      });
-      var AL = arcs.length;
-      var lp = new Float32Array(AL * S * 6), lt = new Float32Array(AL * S * 2);
-      arcs.forEach(function (pts, ai) {
-        for (var t = 0; t < S; t++) {
-          var base = (ai * S + t) * 6;
-          for (var c = 0; c < 3; c++) { lp[base + c] = pts[t * 3 + c]; lp[base + 3 + c] = pts[(t + 1) * 3 + c]; }
-          lt[(ai * S + t) * 2] = t / S; lt[(ai * S + t) * 2 + 1] = (t + 1) / S;
-        }
-      });
-      var lg = new THREE.BufferGeometry();
-      lg.setAttribute('position', new THREE.BufferAttribute(lp, 3));
-      lg.setAttribute('aT', new THREE.BufferAttribute(lt, 1));
-      var arcLines = new THREE.LineSegments(lg, lineMat(0x60a5fa, 0.75));
-      arcLines.frustumCulled = false;
-      globe.add(arcLines);
-
-      // Light pulses travelling along the arcs (head + fading trail)
-      var TR = 4, trailSize = [9, 6.5, 4.5, 3], trailAlpha = [1, 0.6, 0.35, 0.18];
-      var PN = AL * TR, pp = new Float32Array(PN * 3), pc = new Float32Array(PN * 3), ps = new Float32Array(PN), pa = new Float32Array(PN);
-      var speed = [], offset = [];
-      for (var a2 = 0; a2 < AL; a2++) {
-        speed.push(0.09 + Math.random() * 0.1); offset.push(Math.random());
-        for (var k2 = 0; k2 < TR; k2++) {
-          var idx = a2 * TR + k2;
-          pc[idx * 3] = 0.75; pc[idx * 3 + 1] = 0.95; pc[idx * 3 + 2] = 1.0;
-          ps[idx] = trailSize[k2]; pa[idx] = trailAlpha[k2];
-        }
-      }
-      var pulses = makePoints(pp, pc, ps, pa);
-      globe.add(pulses);
-
-      // Orbit rings with a travelling node
-      var rings = [];
-      function addRing(radius, tx, tz, spin) {
-        var tilt = new THREE.Group(); tilt.rotation.x = tx; tilt.rotation.z = tz;
-        var spinG = new THREE.Group();
-        var seg = 128, rp = new Float32Array(seg * 3), rt = new Float32Array(seg);
-        for (var i = 0; i < seg; i++) {
-          var an = (i / seg) * Math.PI * 2;
-          rp[i * 3] = Math.cos(an) * radius; rp[i * 3 + 2] = Math.sin(an) * radius; rt[i] = 0.5;
-        }
-        var rg = new THREE.BufferGeometry();
-        rg.setAttribute('position', new THREE.BufferAttribute(rp, 3));
-        rg.setAttribute('aT', new THREE.BufferAttribute(rt, 1));
-        var loop = new THREE.LineLoop(rg, lineMat(0x3b82f6, 0.32));
-        loop.frustumCulled = false;
-        spinG.add(loop);
-        var nd = makePoints(new Float32Array([radius, 0, 0, -radius, 0, 0]), new Float32Array([0.55, 0.85, 1, 0.55, 0.85, 1]), new Float32Array([9, 9]), new Float32Array([1, 1]));
-        spinG.add(nd);
-        tilt.add(spinG); globe.add(tilt);
-        rings.push({ g: spinG, s: spin });
-      }
-      addRing(R * 1.3, 1.15, 0.25, 0.35);
-      addRing(R * 1.5, -0.55, -0.6, -0.22);
-
-      // Mouse parallax
-      var mx = 0, my = 0, tmx = 0, tmy = 0;
-      window.addEventListener('mousemove', function (e) {
-        tmx = (e.clientX / window.innerWidth) * 2 - 1;
-        tmy = (e.clientY / window.innerHeight) * 2 - 1;
-      });
-
-      function update(t) {
-        mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
-        var pa2 = pulses.geometry.attributes.position.array;
-        for (var a = 0; a < AL; a++) {
-          var pts = arcs[a], head = (t * speed[a] + offset[a]) % 1;
-          for (var k = 0; k < TR; k++) {
-            var tt = Math.max(0, head - k * 0.018) * S, i0 = Math.min(S - 1, Math.floor(tt)), f = tt - i0, o = (a * TR + k) * 3;
-            for (var c = 0; c < 3; c++) pa2[o + c] = pts[i0 * 3 + c] + (pts[(i0 + 1) * 3 + c] - pts[i0 * 3 + c]) * f;
-          }
-        }
-        pulses.geometry.attributes.position.needsUpdate = true;
-        for (var r = 0; r < rings.length; r++) rings[r].g.rotation.y = t * rings[r].s;
-        globe.rotation.y = t * 0.12 + mx * 0.4;
-        globe.rotation.x = 0.3 + my * 0.2;
-        renderer.render(scene, camera);
-      }
-
-      var t = 0, last = 0, running = false;
-      function frame(now) {
-        if (!running) return;
-        t += Math.min((now - last) / 1000, 0.1);
-        last = now;
-        update(t);
-        requestAnimationFrame(frame);
-      }
-      function start() {
-        if (running) return;
-        running = true; last = performance.now();
-        requestAnimationFrame(frame);
-      }
-      function resize() {
-        if (!canvas.clientWidth || !canvas.clientHeight) return;
-        camera.aspect = canvas.clientWidth / canvas.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
-        update(t);
-      }
-      window.addEventListener('resize', resize);
-
-      update(0);
-      if (reduceMotion) return;
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) {
-          if (entries[0].isIntersecting) start(); else running = false;
-        }).observe(canvas);
-      } else { start(); }
-    })();
-  </script>
-
-  <script>
-    // 3D tilt + scroll-in for cards
-    (function () {
-      var cards = document.querySelectorAll('.tilt-card');
-      if (!cards.length) return;
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var canHover = window.matchMedia('(hover: hover)').matches;
-
-      cards.forEach(function (el, i) { el.style.setProperty('--d', (i % 3) * 0.09 + 's'); });
-
-      if (!reduce && 'IntersectionObserver' in window) {
-        cards.forEach(function (el) { el.classList.add('pre'); });
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            if (!en.isIntersecting) return;
-            en.target.classList.remove('pre');
-            en.target.classList.add('in');
-            io.unobserve(en.target);
-          });
-        }, { threshold: 0.15 });
-        cards.forEach(function (el) { io.observe(el); });
-      }
-
-      if (reduce || !canHover) return;
-      cards.forEach(function (el) {
-        el.addEventListener('pointermove', function (e) {
-          if (e.pointerType !== 'mouse') return;
-          var r = el.getBoundingClientRect();
-          var x = e.clientX - r.left, y = e.clientY - r.top;
-          var ry = (x / r.width - 0.5) * 14, rx = (0.5 - y / r.height) * 14;
-          el.style.setProperty('--mx', x + 'px');
-          el.style.setProperty('--my', y + 'px');
-          el.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
-          el.classList.add('is-hover');
-        });
-        el.addEventListener('pointerleave', function () {
-          el.style.transform = '';
-          el.classList.remove('is-hover');
-        });
+      const btn = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('iconOpen');
+      const iconClose = document.getElementById('iconClose');
+      btn.addEventListener('click', function () {
+        menu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
       });
     })();
-  </script>
-
-</body>
-</html>
+  </script><script src="assets/logo-animation.js"></script><script>(function(){var c=document.getElementById('bog'),g=c.getContext('2d'),d=Math.min(window.devicePixelRatio||1,2),nar=false,VW=600,VH=600,last=17.4;
+function size(){var w=c.clientWidth||600;nar=w<540&&innerWidth<1024;VW=nar?470:540;VH=600;c.style.aspectRatio=VW+'/'+VH;c.width=w*d;c.height=w*VH/VW*d;var k=w/VW*d;g.setTransform(k,0,0,k,nar?-65*k:-30*k,0)}
+function cl(v){return Math.max(0,Math.min(1,v))}function ease(v){v=cl(v);return v*v*(3-2*v)}
+function spring(v){v=cl(v);var k=1.7;v-=1;return v*v*((k+1)*v+k)+1}
+function mix(a,b,k){return a+(b-a)*k}
+function poly(p,f,s){g.beginPath();p.forEach(function(q,i){g[i?'lineTo':'moveTo'](q[0],q[1])});g.closePath();g.fillStyle=f;g.fill();g.strokeStyle=s;g.lineWidth=1.3;g.stroke()}
+function text(t,x,y,size,col,w){g.font=(w||700)+' '+size+'px Inter,Arial';g.textAlign='center';g.fillStyle=col;g.fillText(t,x,y)}
+function iso(a,sx,sy){return[300+(a[0]-a[1])*sx,330+(a[0]+a[1])*sy]}
+var G=[[0,0],[-1,0],[0,-1],[1,0],[0,1],[-1,-1],[1,-1],[1,1],[-1,1]],B=G.map(function(a){return[300+a[0]*112,312+a[1]*70]}),
+O=G.concat([[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]).map(function(a){return[300+a[0]*82,335+a[1]*46]}),
+N=['Core','CRM','Billing','Service','Integrations','Automation','Data','Reporting','Governance','Automated Flows','Faster Quotes','Smart Routing','Audit Ready','Scale Ready','',''],
+F=['Core Systems','CRM Setup','System Audit','Data Integration','API & Webhooks','Revenue Operations','Case Management','CPQ & Quoting','Smart Routing','Security & Governance','Monitoring & Alerts','Audit Ready','Release Management','Scale Ready','Brand Trust','Brand Stability'];
+var slots=[];for(var col=0;col<5;col++)for(var l=0;l<=(col<4?col:5);l++)slots.push([108+col*96,450,l]);
+/* which growth slot each block moves to */
+var map=[3,0,6,1,2,10,4,11,5,7,8,9,12,13,14,15];
+var cols=['#1D4ED8','#2563EB','#2F6FEF','#3B82F6','#5B9CF8'];
+var LAND=[5.4,6.35,7.3,8.25,9.4,9.4];
+function pos(i,t){var s=slots[map[i]],x,y,born,lv=0,z=0,fl=0;
+if(i<9){born=ease((t-.3-i*.3)/.5);var o=spring((t-4.1)/1.3);x=mix(B[i][0],O[i][0],o);y=mix(B[i][1],O[i][1],o);z=(1-born)*110}
+else{var at=LAND[Math.min(i,14)-9],q=cl((t-at+.5)/.5);born=ease(q*1.6);lv=i<13?1:2;var p=[[136,245],[218,245],[382,245],[464,245],[300,233],[300,233],[300,233]][i-9];x=p[0];y=p[1];z=(1-q*q)*50;fl=t>at?Math.max(0,1-(t-at)/.7):0}
+var k=ease((t-10.8-map[i]*.11)/1.1),lift=Math.sin(k*Math.PI)*70;
+return{i:i,x:mix(x,s[0],k),y:mix(y,s[1],k),z:mix(z,s[2]*44,k)+lift,al:i>13?born*cl(k*8):born,k:k,col:s,lv:lv,fl:fl}}
+function label(n,x,y,s){var p=n.split(' ');if(n.indexOf(' & ')>0){var q=n.split(' & ');p=[q[0]+' &',q[1]]}if(p.length>1){text(p[0],x,y-1,s,'#fff');text(p[1],x,y+s,s,'#fff')}else text(n,x,y+4,s,'#fff')}
+function box(x,y,w,h,r,f,s,lw){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);if(f){g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=lw||1;g.stroke()}}
+function grd(y1,y2,a,b){var q=g.createLinearGradient(0,y1,0,y2);q.addColorStop(0,a);q.addColorStop(1,b);return q}
+function slab(b,glow){var x=b.x,y=b.y-b.z,top=y-43,s=b.col,k=b.k,o=ease((last-4.1)/1.3),hi=s[2]===(s[0]>470?5:(s[0]-108)/96),open=b.i>8||G[b.i][1]<0?1:1-o,lid=open*(1-k)+(hi?k:0);
+if(lid>0){g.globalAlpha=b.al*lid;poly([[x-31,top-10],[x+31,top-10],[x+39,top],[x-39,top]],grd(top-10,top,'#9BEAFF','#1F5C86'),'#8FEAFF')}
+g.globalAlpha=b.al;var W=40;g.shadowColor='#2FC4FF';g.shadowBlur=16+Math.max(glow,b.fl*30);box(x-W,top,80,43,5,grd(top,y,'#1B5C93','#06162F'),'#7FDCFF',1.6);g.shadowBlur=0;
+var rg=g.createRadialGradient(x,y+4,2,x,y+4,46);rg.addColorStop(0,'rgba(70,200,255,.55)');rg.addColorStop(1,'rgba(70,200,255,0)');box(x-W,top,80,43,5,rg);
+box(x-35,top+4,70,35,3,'rgba(3,18,42,.55)','rgba(150,225,255,.6)',1);
+g.shadowColor='#8FEAFF';g.shadowBlur=9;g.fillStyle='#E4FBFF';g.fillRect(x-24,top-.5,48,1.8);g.fillRect(x-18,y-1.5,36,1.6);g.shadowBlur=0;
+[[-38,2],[36,2],[-38,39],[36,39]].forEach(function(q){g.fillStyle='#BDF2FF';g.fillRect(x+q[0],top+q[1],2,2)});
+var put=function(n,al){if(al<=0||!n)return;g.globalAlpha=b.al*al;label(n,x,top+(n.indexOf(' ')>0?17:22),nar?11.5:10)};put(N[b.i],1-k*2);put(F[map[b.i]],k*2-1);g.globalAlpha=1}
+function draw(t){last=t;g.clearRect(0,0,600,600);var list=[];for(var i=0;i<16;i++){var p=pos(i,t);if(p.al>0)list.push(p)}
+var fl=g.createRadialGradient(300,390,10,300,390,188);fl.addColorStop(0,'rgba(37,99,235,.30)');fl.addColorStop(1,'rgba(37,99,235,0)');g.fillStyle=fl;g.fillRect(0,120,600,460);
+var base=ease((t-11.6)/1);if(base>0){g.globalAlpha=base;for(var n=0;n<4;n++){var X=108+n*96,Y=446-n*3;[['#6D5CFF',0],['#35C8FF',8]].forEach(function(cv){g.beginPath();g.moveTo(X+39,Y-cv[1]);g.bezierCurveTo(X+68,Y-cv[1],X+28,Y-34-n*16-cv[1],X+57,Y-34-n*16-cv[1]);g.strokeStyle=cv[0];g.lineWidth=4;g.shadowColor=cv[0];g.shadowBlur=12;g.stroke();g.strokeStyle='#D9F6FF';g.lineWidth=1;g.stroke();g.shadowBlur=0;var u=(t*.6+n*.2+cv[1]*.05)%1,v=1-u,px=v*v*v*(X+39)+3*v*v*u*(X+68)+3*v*u*u*(X+28)+u*u*u*(X+57),py=Y-cv[1]-(3*v*u*u+u*u*u)*(34+n*16);g.fillStyle='#fff';g.beginPath();g.arc(px,py,2,0,7);g.fill()})}
+for(n=0;n<5;n++){X=108+n*96;g.shadowColor='#32C9FF';g.shadowBlur=18;poly([[X-43,458],[X,446],[X+43,458],[X,473]],grd(446,473,'#2C86C4','#061832'),'#7FE6FF');poly([[X-30,457],[X,450],[X+30,457],[X,466]],'rgba(120,225,255,.25)','#BDF2FF');box(X-40,478,80,24,5,grd(478,502,'#1A4677','#0A1E3E'),'#6FD0FF',1.4);g.shadowBlur=0}g.globalAlpha=1}
+list.forEach(function(b){if((b.lv&&b.k<.5)||(b.k>.5&&b.col[2]))return;g.globalAlpha=b.al*.16;g.fillStyle='#000';g.beginPath();g.ellipse(b.x+8,b.y+14,44,17,0,0,7);g.fill();g.globalAlpha=1});
+/* connections */
+var linkA=ease((t-3.2)/.5)*(1-ease((t-5.2)/.5)),o=ease((t-4.1)/1.3);
+if(linkA>0)list.forEach(function(b){if(!b.i||b.i>8)return;var h=list[0],mx=(h.x+b.x)/2+(1-o)*(b.i%2?34:-34),my=(h.y+b.y)/2-18;g.globalAlpha=linkA;g.beginPath();g.moveTo(h.x,h.y-20);g.quadraticCurveTo(mx,my-40*(1-o),b.x,b.y-20);g.strokeStyle=o<.5?'#64748B':'#93C5FD';g.lineWidth=2+2*o;g.stroke();g.globalAlpha=1});
+var burst=Math.max(0,1-Math.abs(t-5.3)/.5);
+list.sort(function(a,b){var ka=a.k>.5,kb=b.k>.5;if(ka&&kb)return a.col[2]-b.col[2]||a.x-b.x;return a.lv-b.lv||a.y-b.y}).forEach(function(b){slab(b,burst*26)});
+/* before and after outcomes */
+var gone=1-ease((t-10.7)/.4);[['Manual updates','Automated'],['Slow quotes','Quoted faster'],['Missed cases','Routed'],['Audit scramble','Evidence ready']].forEach(function(v,i){var a=ease((t-LAND[i])/.45)*gone;if(a<=0)return;var cx=nar?300:(i%2?434:166),cy=(nar?436+i*36:448+Math.floor(i/2)*44)+(1-a)*14;g.globalAlpha=a;g.beginPath();g.roundRect?g.roundRect(cx-132,cy-18,264,36,11):g.rect(cx-138,cy-18,276,36);g.fillStyle='#0F1C3A';g.fill();g.strokeStyle='#3B82F6';g.lineWidth=1.3;g.stroke();g.textAlign='left';g.font='500 13px Inter,Arial';var w1=g.measureText(v[0]).width;g.font='800 14px Inter,Arial';var w2=g.measureText(v[1]).width,x=cx-(w1+w2+28)/2;g.font='500 13px Inter,Arial';g.fillStyle='#94A3B8';g.fillText(v[0],x,cy+5);g.fillRect(x,cy,w1*ease((t-LAND[i]-.35)/.4),1.5);g.fillStyle='#60A5FA';g.fillText('\u2192',x+w1+7,cy+5);g.font='800 14px Inter,Arial';g.fillStyle='#fff';g.fillText(v[1],x+w1+28,cy+5);g.textAlign='center';g.globalAlpha=1});
+if(burst>0){g.beginPath();g.ellipse(300,330,60+(t-4.8)*170,34+(t-4.8)*96,0,0,7);g.strokeStyle='rgba(147,197,253,'+burst*.6+')';g.lineWidth=3;g.stroke()}
+/* growth arrow, milestones, brand badge */
+var ar=ease((t-13.4)/1.4);
+if(ar>0){var P=[[86,388],[190,272],[345,295],[462,160]],pt=function(u,o){var v=1-u,f=function(j){return v*v*v*P[0][j]+3*v*v*u*P[1][j]+3*v*u*u*P[2][j]+u*u*u*P[3][j]};return[f(0),f(1)+(o?Math.sin(u*9+t*2+o)*9*Math.sin(u*Math.PI):0)]},path=function(o,col,w,bl){g.beginPath();for(var j=0;j<=50;j++){var q=pt(ar*j/50,o);g[j?'lineTo':'moveTo'](q[0],q[1])}g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.shadowColor='#FFBF55';g.shadowBlur=bl;g.stroke();g.shadowBlur=0};
+path(1,'rgba(255,207,121,.55)',1.5,8);path(3,'rgba(255,230,180,.4)',1,6);path(2,'rgba(255,196,90,.7)',2.5,12);path(0,'#FFB740',10,26);path(0,'#FFD98A',5,10);path(0,'#FFF8E4',2,0);
+for(var n=0;n<38;n++){var u=(n/38+t*.13)%1;if(u<ar){var q=pt(u,n%3+1);g.fillStyle='rgba(255,220,150,.85)';g.beginPath();g.arc(q[0],q[1]-(n%4)*2,1.3,0,7);g.fill()}}
+var E=pt(ar),E0=pt(Math.max(0,ar-.04)),an=Math.atan2(E[1]-E0[1],E[0]-E0[0]);poly([[E[0]+25*Math.cos(an),E[1]+25*Math.sin(an)],[E[0]+19*Math.cos(an+2.4),E[1]+19*Math.sin(an+2.4)],[E[0]+19*Math.cos(an-2.4),E[1]+19*Math.sin(an-2.4)]],'#FFE9B0','#FFF2CE')}
+var fx=ease((t-13)/1);if(fx>0){g.globalAlpha=fx;g.shadowColor='#4FD8FF';g.shadowBlur=14;
+[[108,394],[204,350],[396,262]].forEach(function(q,j){[0,1].forEach(function(r){var u=(t*.45+r*.5+j*.2)%1;g.globalAlpha=fx*(1-u);g.beginPath();g.ellipse(q[0]+(j?0:-22),q[1]-4-u*9,12+u*22,4+u*6,0,0,7);g.strokeStyle='#8FEAFF';g.lineWidth=1.6;g.stroke()});g.globalAlpha=fx*.8;for(var s=0;s<5;s++){var H=7+Math.abs(Math.sin(t*1.4+s+j))*15;g.fillStyle='rgba(125,225,255,.7)';if(j)g.fillRect(q[0]-11+s*5,q[1]-12-H,3,H)}});g.globalAlpha=fx;
+for(var s=0;s<6;s++){var H=8+s*4+Math.sin(t*2+s)*3;g.fillStyle='#39C6FF';g.fillRect(148+s*7,290-H,4,H)}
+var fy=Math.sin(t*1.3)*5;g.save();g.translate(432,252+fy);g.rotate(.6);box(-4,-6,8,12,2,'#7FDCFF');box(-18,-4,11,8,1,'#1F6FD0','#8FEAFF');box(7,-4,11,8,1,'#1F6FD0','#8FEAFF');g.restore();
+g.shadowBlur=0;g.globalAlpha=1}
+['Foundation','Efficiency','Expansion','Scale','Stability'].forEach(function(n,i){g.globalAlpha=ease((t-12.2-i*.3)/.4);text(n,108+i*96,494,nar?13:12,'#F2F8FF');g.globalAlpha=1});
+var st=t<4?0:t<10.6?1:2,all=t>15,w=['Build','Optimise','Grow'][st];
+g.font='500 24px Inter,Arial';var a=g.measureText('We help you ').width;g.font='800 38px Inter,Arial';var bw=g.measureText(w).width,x0=300-(a+bw)/2;
+if(all){g.textAlign='center';[['Build',140],['Optimise',300],['Grow',465]].forEach(function(v){g.font='800 40px "Segoe UI",Inter,Arial';g.fillStyle=grd(30,62,'#F2FDFF','#2F9BE8');g.shadowColor='#53CAFF';g.shadowBlur=14;g.fillText(v[0],v[1],58);g.shadowBlur=0})}else{g.textAlign='left';g.font='500 24px Inter,Arial';g.fillStyle='#E2E8F0';g.fillText('We help you ',x0,58);g.font='800 38px Inter,Arial';g.fillStyle='#60A5FA';g.fillText(w,x0+a,58)}g.textAlign='center';
+text(all?'From solid foundations to a stable brand.':['Strong building blocks for your business','We build on your foundation and remove the friction','Turn efficiency into lasting growth'][st],300,92,16,'#BFDBFE',500);
+0}
+var still=window.__t!==undefined||matchMedia('(prefers-reduced-motion: reduce)').matches,s0=null,el=0;
+window.__draw=draw;size();new ResizeObserver(function(){size();draw(last)}).observe(c.parentNode);
+if(still){var pb=document.getElementById('bogp');if(pb&&window.__t===undefined)pb.hidden=true;draw(window.__t||17.4);return}
+var bt=document.getElementById('bogp');if(bt)bt.onclick=function(){var p=c.dataset.paused?'':'1';c.dataset.paused=p;bt.textContent=p?'Play':'Pause'};
+requestAnimationFrame(function step(n){if(s0===null)s0=n;if(!c.dataset.paused)el+=Math.min(n-s0,100)/1000*.85;s0=n;draw(el%19);requestAnimationFrame(step)})})();
+</script><script>(function(){var c=document.getElementById('herobg'),g=c.getContext('2d'),sec=c.parentNode,a=document.getElementById('bog'),copy=document.getElementById('herocopy'),T=0,prev=0,W,H,see=true,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function L(p,col,w){g.beginPath();p.forEach(function(q,i){g[i?'lineTo':'moveTo'](q[0],q[1])});g.strokeStyle=col;g.lineWidth=w||1;g.stroke()}
+function D(x,y,r,al){g.fillStyle='rgba(120,220,255,'+al+')';g.shadowColor='#50D4FF';g.shadowBlur=8;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.shadowBlur=0}
+function draw(){var d=Math.min(devicePixelRatio||1,2),r=sec.getBoundingClientRect();W=r.width;H=r.height;if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=W*d;c.height=H*d}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);var s=Math.max(.6,Math.min(W/1500,1));
+var cl=H*.22;for(var i=-12;i<=12;i++)L([[W/2+i*W*.11,0],[W/2+i*W*.04,cl]],'rgba(70,165,255,.3)');for(i=0;i<7;i++){var yc=cl-cl*Math.pow(((i+T*.25)%7)/7,1.7);L([[0,yc],[W,yc]],'rgba(70,165,255,.26)')}
+var top=H*.74;for(var i=-12;i<=12;i++)L([[W/2+i*W*.11,H],[W/2+i*W*.04,top]],'rgba(70,165,255,.3)');for(i=0;i<8;i++){var y=top+(H-top)*Math.pow(((i+T*.25)%8)/8,1.7);L([[0,y],[W,y]],'rgba(70,165,255,.26)')}
+[[.07,.12],[.4,.3],[.64,.34],[.78,.22],[.93,.13],[.68,.06],[.52,.9]].forEach(function(n,j){var p=[[-45,8],[-27,-38],[6,-20],[38,-30],[46,14],[16,34]].map(function(q,k){return[W*n[0]+q[0]*s+Math.sin(T*.5+k+j)*7,H*n[1]+q[1]*s+Math.cos(T*.4+k*2+j)*7]});L(p.concat([p[2],p[0]]),'rgba(90,195,255,.7)');p.forEach(function(q){D(q[0],q[1],2.6,1)})});
+[[.455,.09,32],[.86,.06,28]].forEach(function(n,j){var R=n[2]*s;g.save();g.translate(W*n[0]+Math.sin(T*.3+j*2)*14,H*n[1]+Math.sin(T*.6+j)*9);g.shadowColor='#50D4FF';g.shadowBlur=10;g.lineWidth=1.4;
+var box=function(x,y,w,h){g.beginPath();g.rect(x,y,w,h);g.fillStyle='rgba(20,80,140,.75)';g.fill();g.strokeStyle='#8FDCFF';g.stroke()};
+if(1){g.rotate(-.35+Math.sin(T*.4+j)*.15);L([[-R*.5,0],[R*.5,0]],'#BDF2FF');[-1,1].forEach(function(q){var x=q<0?-R*1.3:R*.45;box(x,-R*.28,R*.85,R*.56);for(var k=1;k<3;k++)L([[x+R*.85*k/3,-R*.28],[x+R*.85*k/3,R*.28]],'#5EBFFFAA');L([[x,0],[x+R*.85,0]],'#5EBFFFAA')});box(-R*.24,-R*.36,R*.48,R*.72);L([[0,R*.36],[0,R*.6]],'#BDF2FF');g.beginPath();g.arc(0,R*.6,R*.22,0,Math.PI);g.strokeStyle='#BDF2FF';g.stroke();for(k=0;k<3;k++){var u=(T*.6+k/3)%1;g.beginPath();g.arc(0,R*.8,R*(.2+u*.8),.9,2.25);g.strokeStyle='rgba(143,220,255,'+(1-u)+')';g.stroke()}}
+g.restore()});
+var O=function(x,y,draw){g.save();g.translate(x,y);g.scale(s*1.15,s*1.15);g.shadowColor='#50D4FF';g.shadowBlur=10;g.lineWidth=1.5;g.lineJoin='round';draw();g.restore()},
+P=function(p,fill){g.beginPath();p.forEach(function(q,i){g[i?'lineTo':'moveTo'](q[0],q[1])});g.closePath();g.fillStyle=fill||'rgba(24,88,150,.85)';g.fill();g.strokeStyle='#9BE2FF';g.stroke()},
+C=function(x,y,r,fill){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=fill||'rgba(24,88,150,.85)';g.fill();g.strokeStyle='#9BE2FF';g.stroke()};
+/* dish antenna */
+O(W*.84,H*.9,function(){P([[-4,6],[4,6],[10,24],[-10,24]]);g.rotate(-.5+Math.sin(T*.4)*.25);g.beginPath();g.ellipse(0,-4,24,13,0,0,Math.PI);g.closePath();g.fillStyle='rgba(24,88,150,.9)';g.fill();g.strokeStyle='#9BE2FF';g.stroke();L([[0,-4],[0,-18]],'#9BE2FF');D(0,-19,2.5,1);for(var k=0;k<3;k++){var u=(T*.6+k/3)%1;g.beginPath();g.arc(0,-19,5+u*22,3.9,5.5);g.strokeStyle='rgba(155,226,255,'+(1-u)+')';g.stroke()}});
+var wy=function(x,j){return H*(.965-.12*x/W)+Math.sin(x/W*8.5+T*.35+j*.35)*H*.025+j*5};for(var j=0;j<3;j++){var p=[];for(i=0;i<=80;i++)p.push([i*W/80,wy(i*W/80,j)]);L(p,['#2AB5F0','#8B6CFF','#63D8FF80'][j],j?2:3.5)}
+for(i=0;i<4;i++){var x=((T*.07+i*.25)%1)*W;D(x,wy(x,0),2.8,.95)}
+for(i=0;i<80;i++)D((i*137.5)%W,((i*97.3+T*(3+i%5))%H),1,.2+.25*Math.abs(Math.sin(T*.7+i)));
+/* keep the decoration out of the text and the blocks */
+g.globalCompositeOperation='destination-out';g.filter='blur(24px)';[copy,a].forEach(function(el,n){var b=el.getBoundingClientRect();if(!b.width)return;g.fillStyle='rgba(0,0,0,'+(n?.82:.9)+')';g.fillRect(b.left-r.left,b.top-r.top+(n?b.height*.02:0),b.width,b.height*(n?.86:1))});g.filter='none';g.globalCompositeOperation='source-over';
+/* a night sky over the whole hero, with a few solid planets far apart */
+var rnd=function(n){var v=Math.sin(n*127.1+31.7)*43758.5453;return v-Math.floor(v)},count=Math.round(W*H/8000);
+for(var k=0;k<count;k++){var sx=(rnd(k)*W+T*(1.5+rnd(k+2)*4))%W,sy=rnd(k+500)*H+Math.sin(T*.3+k)*3,al=.18+.45*Math.abs(Math.sin(T*(.5+rnd(k+9)*1.4)+k)),z=.6+rnd(k+4)*.9;g.fillStyle='rgba(189,242,255,'+al+')';g.beginPath();
+var tb=copy.getBoundingClientRect();if(sx>tb.left-r.left-8&&sx<tb.right-r.left&&sy>tb.top-r.top-8&&sy<tb.bottom-r.top+8){z=Math.min(z,.7);g.fillStyle='rgba(189,242,255,.22)'}
+if(z<2)g.arc(sx,sy,z,0,7);else{g.moveTo(sx,sy-z*1.6);[[z*1.6,0],[0,z*1.6],[-z*1.6,0],[0,-z*1.6]].forEach(function(q){g.quadraticCurveTo(sx,sy,sx+q[0],sy+q[1])})}g.fill()}
+if(W>=1024)[[.455,.13,20,1],[.5,.52,13,0],[.41,.91,16,1],[.6,.27,9,0],[.965,.48,18,1],[.69,.93,11,0]].forEach(function(n,j){var R=n[2]*Math.max(.8,Math.min(W/1600,1.2)),tilt=-.4+j*.25+Math.sin(T*.3+j)*.12;
+g.save();g.translate(W*n[0]+Math.sin(T*(.13+j*.017)+j*2)*34,H*n[1]+Math.cos(T*(.17+j*.021)+j)*22);
+var halo=g.createRadialGradient(0,0,R*.8,0,0,R*1.9);halo.addColorStop(0,'rgba(80,212,255,'+(.35+.15*Math.sin(T*1.2+j))+')');halo.addColorStop(1,'rgba(80,212,255,0)');g.fillStyle=halo;g.beginPath();g.arc(0,0,R*1.9,0,7);g.fill();
+var ring=function(from,to){if(!n[3])return;g.beginPath();g.ellipse(0,0,R*1.75,R*.5,tilt,from,to);g.strokeStyle='#8FDCFF';g.lineWidth=2.5;g.setLineDash([R*1.1,R*.2]);g.lineDashOffset=-T*14;g.stroke();g.setLineDash([])};
+ring(Math.PI,Math.PI*2);var f=g.createRadialGradient(-R*.45,-R*.45,1,0,0,R*1.15);f.addColorStop(0,'#BDF2FF');f.addColorStop(.35,'#3FA9E8');f.addColorStop(1,'#10406F');g.fillStyle=f;g.shadowColor='#50D4FF';g.shadowBlur=12;g.beginPath();g.arc(0,0,R,0,7);g.fill();g.shadowBlur=0;ring(0,Math.PI);
+var an=T*(.5+j*.07)+j;D(Math.cos(an)*R*1.55,Math.sin(an)*R*1.55,1.8,.9);g.restore()})}
+new IntersectionObserver(function(e){see=e[0].isIntersecting}).observe(sec);new ResizeObserver(draw).observe(sec);
+function step(n){if(see&&!a.dataset.paused){T+=Math.min(n-prev,60)/1000;draw()}prev=n;requestAnimationFrame(step)}draw();if(!still)requestAnimationFrame(step)})();</script><script>(function(){var m=document.getElementById("mobileMenu"),b=document.getElementById("mobileMenuBtn");if(!m||!b)return;m.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(){if(!m.classList.contains("hidden"))b.click()})})})()</script>
+<script>addEventListener("load",function(){if(location.hash==="#about")setTimeout(function(){document.getElementById("about").scrollIntoView()},100)})</script>
+</body></html>
