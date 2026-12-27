@@ -1,40 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inquiry Received | MM Cloud Operations</title>
-  <meta name="description" content="Thanks for reaching out to MM Cloud Operations. We'll review your submission and get back to you within 24 business hours.">
-  <meta property="og:title" content="Inquiry Received | MM Cloud Operations">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mmcloudops.com/thank-you">
-  <link rel="canonical" href="https://mmcloudops.com/thank-you">
+  
+  
+  
+  
+  
+  
+  
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="assets/site.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <meta name="robots" content="noindex">
-  <style>
-    @keyframes tyPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
-    @keyframes tyDraw { to { stroke-dashoffset: 0; } }
-    @keyframes tyRing { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.9); opacity: 0; } }
-    @keyframes tyRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-    .ty-badge { animation: tyPop .6s cubic-bezier(.2,.9,.3,1.2) both; }
-    .ty-check { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tyDraw .5s ease .45s forwards; }
-    .ty-ring { animation: tyRing 2.4s ease-out infinite; }
-    .ty-ring.b { animation-delay: 1.2s; }
-    .ty-rise { animation: tyRise .7s ease both; animation-delay: var(--d, 0s); }
-    @media (prefers-reduced-motion: reduce) {
-      .ty-badge, .ty-rise { animation: none; }
-      .ty-ring { animation: none; opacity: 0; }
-      .ty-check { animation: none; stroke-dashoffset: 0; }
-    }
-  </style>
-</head>
-<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white min-h-screen flex flex-col justify-between">
+  <style>@keyframes drawStroke {
+  0% {
+    stroke-dashoffset: var(--path-length);
+    opacity: 0.2;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
 
-  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+@keyframes depthGlow {
+  0%, 100% {
+    filter: drop-shadow(0px 0px 0px rgba(37, 99, 235, 0));
+  }
+  50% {
+    filter: drop-shadow(0px 3px 6px rgba(37, 99, 235, 0.6));
+  }
+}
+
+.run-draw {
+  animation: drawStroke 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+             depthGlow 1.8s ease-in-out forwards;
+}
+</style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <style>
+    /* Continuous Horizontal Marquee Animations */
+    @keyframes marquee-left {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marquee-right {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    .animate-marquee-left {
+      display: flex;
+      width: max-content;
+      animation: marquee-left 30s linear infinite;
+    }
+    .animate-marquee-right {
+      display: flex;
+      width: max-content;
+      animation: marquee-right 30s linear infinite;
+    }
+    .animate-marquee-left:hover,
+    .animate-marquee-right:hover {
+      animation-play-state: paused;
+    }
+
+    /* 3D tilt cards */
+    .tilt-card { position: relative; transform-style: preserve-3d; will-change: transform; }
+    .tilt-card.tilt-card { transition: transform .18s ease-out, box-shadow .3s ease, border-color .3s ease; }
+    .tilt-card::before, .tilt-card::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      pointer-events: none; opacity: 0; transition: opacity .3s ease;
+    }
+    .tilt-card::before { background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(59,130,246,.13), transparent 65%); }
+    .tilt-card::after {
+      padding: 1.5px;
+      background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), #3b82f6, #22d3ee 45%, transparent 75%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    }
+    .tilt-card.is-hover { box-shadow: 0 24px 44px -14px rgba(37,99,235,.35); }
+    .tilt-card.is-hover::before, .tilt-card.is-hover::after { opacity: 1; }
+    .tilt-pop { transition: transform .25s ease; }
+    .tilt-card.is-hover .tilt-pop { transform: translateZ(34px); }
+    .tilt-card.pre { opacity: 0; }
+    .tilt-card.in { animation: cardRise .7s cubic-bezier(.2,.7,.2,1) var(--d, 0s) backwards; }
+    @keyframes cardRise {
+      from { opacity: 0; transform: perspective(900px) translateY(34px) rotateX(12deg); }
+    }
+
+    /* Capabilities ticker */
+    .trust-track { display: flex; width: max-content; animation: marquee-left 90s linear infinite; }
+    .trust-track:hover { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+      .trust-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+      .trust-track > [aria-hidden="true"] { display: none; }
+      .trust-track .trust-group:not(:first-child) { display: none; }
+    }
+
+    /* Architecture pipeline pulse */
+    .flow-dot { top: 0; animation: flowDown 3.2s ease-in-out infinite; }
+    @keyframes flowDown { 0% { top: 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .flow-dot { animation: none; opacity: 0; } }
+  </style>
+<title>Inquiry Received | MM Cloud Operations</title><meta name="description" content="Inquiry Received"><meta property="og:title" content="Inquiry Received | MM Cloud Operations"><meta property="og:type" content="website"><meta name="robots" content="noindex"></head><body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white"><header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="/" class="flex items-center space-x-3">
+      <a href="index.html" class="flex items-center space-x-3">
         <div class="w-14 h-14 bg-white border border-slate-200 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
           <svg class="w-11 h-11" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
@@ -51,16 +124,15 @@
         </div>
         <span class="text-xl font-bold tracking-tight text-slate-900">MM Cloud Operations</span>
       </a>
-      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
-        <a href="/#about" class="hover:text-blue-600 transition">About Us</a>
-        <a href="/#services" class="hover:text-blue-600 transition">Services</a>
-        <a href="/#architecture" class="hover:text-blue-600 transition">Architecture</a>
-        <!-- <a href="/#ecosystem" class="hover:text-blue-600 transition">Ecosystem</a> -->
-        <a href="/#packages" class="hover:text-blue-600 transition">Engagement Models</a>
-        <a href="/careers" class="hover:text-blue-600 transition">Careers</a>
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600"><a href="index.html#about" class="hover:text-blue-600 transition">About Us</a>
+        <a href="services.html" class="hover:text-blue-600 transition">Services</a>
+        <a href="architecture.html" class="hover:text-blue-600 transition">Architecture</a>
+        <!-- <a href="#ecosystem" class="hover:text-blue-600 transition">Ecosystem</a> -->
+        <a href="engagement.html" class="hover:text-blue-600 transition">Engagement Models</a>
+        <a href="careers.html" class="hover:text-blue-600 transition">Careers</a>
       </nav>
       <div class="flex items-center gap-3">
-        <a href="/contact" class="inline-flex bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition duration-200 shadow-sm">
+        <a href="contact.html" class="inline-flex bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition duration-200 shadow-sm">
           Contact Us
         </a>
         <button id="mobileMenuBtn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-slate-300 text-slate-700" aria-label="Toggle menu">
@@ -74,89 +146,17 @@
       </div>
     </div>
 
-    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-6 py-4 space-y-3 text-sm font-medium text-slate-700">
-      <a href="/#about" class="block hover:text-blue-600 transition">About Us</a>
-      <a href="/#services" class="block hover:text-blue-600 transition">Services</a>
-      <a href="/#architecture" class="block hover:text-blue-600 transition">Architecture</a>
-      <!-- <a href="/#ecosystem" class="block hover:text-blue-600 transition">Ecosystem</a> -->
-      <a href="/#packages" class="block hover:text-blue-600 transition">Engagement Models</a>
-      <a href="/careers" class="block hover:text-blue-600 transition">Careers</a>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-6 py-4 space-y-3 text-sm font-medium text-slate-700"><a href="index.html#about" class="block hover:text-blue-600 transition">About Us</a>
+        <a href="services.html" class="block hover:text-blue-600 transition">Services</a>
+      <a href="architecture.html" class="block hover:text-blue-600 transition">Architecture</a>
+      <!-- <a href="#ecosystem" class="block hover:text-blue-600 transition">Ecosystem</a> -->
+      <a href="engagement.html" class="block hover:text-blue-600 transition">Engagement Models</a>
+      <a href="careers.html" class="block hover:text-blue-600 transition">Careers</a>
     </div>
-  </header>
-
-  <script>
-    (function () {
-      const btn = document.getElementById('mobileMenuBtn');
-      const menu = document.getElementById('mobileMenu');
-      const iconOpen = document.getElementById('iconOpen');
-      const iconClose = document.getElementById('iconClose');
-      btn.addEventListener('click', function () {
-        menu.classList.toggle('hidden');
-        iconOpen.classList.toggle('hidden');
-        iconClose.classList.toggle('hidden');
-      });
-    })();
-  </script>
-  <script src="assets/logo-animation.js"></script>
-
-  <main class="relative flex-grow flex items-center justify-center py-20 px-6 bg-[#0B0F19] overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none bg-[linear-gradient(to_right,#1e293b40_1px,transparent_1px),linear-gradient(to_bottom,#1e293b40_1px,transparent_1px)] bg-[size:4rem_4rem]" aria-hidden="true"></div>
-    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(45% 55% at 50% 35%, rgba(37,99,235,0.30), transparent 70%)" aria-hidden="true"></div>
-
-    <div class="relative z-10 max-w-2xl w-full text-center">
-      <div class="relative w-24 h-24 mx-auto mb-8">
-        <span class="ty-ring absolute inset-0 rounded-full border border-cyan-400/50"></span>
-        <span class="ty-ring b absolute inset-0 rounded-full border border-cyan-400/50"></span>
-        <div class="ty-badge relative w-24 h-24 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-[0_0_40px_rgba(34,211,238,0.35)]">
-          <svg class="w-11 h-11 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-            <path class="ty-check" pathLength="1" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-      </div>
-
-      <div class="ty-rise text-xs uppercase font-semibold text-cyan-300 tracking-widest mb-3" style="--d:.2s">Submission Received</div>
-      <h1 class="ty-rise text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4" style="--d:.3s">Inquiry Received</h1>
-      <p class="ty-rise text-lg text-slate-300 leading-relaxed max-w-lg mx-auto" style="--d:.4s">
-        Thanks for reaching out. We'll review your submission and get back to you within 24 business hours.
-      </p>
-
-      <div class="ty-rise mt-10 text-left rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 sm:p-7" style="--d:.55s">
-        <div class="text-xs uppercase font-semibold text-slate-500 tracking-wider mb-5">What Happens Next</div>
-        <ol class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <li class="flex items-start gap-3">
-            <span class="w-7 h-7 shrink-0 rounded-full border border-blue-400/40 bg-blue-500/10 text-cyan-300 text-xs font-bold flex items-center justify-center">1</span>
-            <div><div class="text-sm font-semibold text-white">Your note is read personally</div><div class="text-xs text-slate-400 mt-0.5">No sales queue, no auto-responder maze.</div></div>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="w-7 h-7 shrink-0 rounded-full border border-blue-400/40 bg-blue-500/10 text-cyan-300 text-xs font-bold flex items-center justify-center">2</span>
-            <div><div class="text-sm font-semibold text-white">We reply within 24 business hours</div><div class="text-xs text-slate-400 mt-0.5">With questions, or a proposed next step.</div></div>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="w-7 h-7 shrink-0 rounded-full border border-blue-400/40 bg-blue-500/10 text-cyan-300 text-xs font-bold flex items-center justify-center">3</span>
-            <div><div class="text-sm font-semibold text-white">You get a clear, fixed scope</div><div class="text-xs text-slate-400 mt-0.5">Scope and pricing agreed before any work starts.</div></div>
-          </li>
-        </ol>
-      </div>
-
-      <div class="ty-rise flex flex-col sm:flex-row gap-3 justify-center mt-10" style="--d:.7s">
-        <a href="/" class="group inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-white font-semibold px-8 py-3.5 rounded-lg transition duration-200 shadow-lg shadow-blue-600/25">
-          Back to Homepage <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-        </a>
-        <a href="/#services" class="inline-flex items-center justify-center border border-slate-600 hover:bg-slate-800 text-slate-200 font-semibold px-8 py-3.5 rounded-lg transition duration-200">
-          Explore Our Services
-        </a>
-      </div>
-
-      <p class="ty-rise text-xs text-slate-500 mt-8" style="--d:.8s">
-        Need to reach us directly? Email <a href="mailto:info@mmcloudops.com" class="text-blue-400 hover:underline">info@mmcloudops.com</a>
-      </p>
-    </div>
-  </main>
-
-  <footer class="bg-slate-900 border-t border-slate-800 pt-16 pb-12 text-slate-400 text-sm">
+  </header><main><div class="bg-white py-16 px-6 text-center"><img src="assets/img/3442f813de.webp" alt="Mao the fox and Mimi the koala giving a thumbs-up" class="w-full max-w-md h-auto mx-auto mb-8"><h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">Inquiry Received</h1><p class="text-slate-600 leading-relaxed max-w-lg mx-auto mb-8">Thanks for reaching out. We will review your message and reply within 24 business hours.</p><a href="index.html" class="inline-flex bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3.5 rounded-lg">Back to Homepage</a></div></main><footer class="bg-slate-900 border-t border-slate-800 pt-16 pb-12 text-slate-400 text-sm">
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
       <div class="lg:col-span-2 space-y-4">
-        <a href="/" class="flex items-center space-x-3">
+        <a href="https://mmcloudops.com/" class="flex items-center space-x-3">
           <svg class="w-9 h-9 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M 4 22 H 10 L 15 12 L 20 28 L 25 12 L 30 28 L 35 18 H 40"
@@ -171,7 +171,7 @@
           <span class="text-lg font-bold tracking-tight text-white">MM Cloud Operations</span>
         </a>
         <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
-          Independent enterprise systems and Salesforce architectural advisory. We engineer scalable revenue and customer service operations, API integrations, and ITGC-compliant systems.
+          Independent enterprise systems and Salesforce consulting. We help growing companies improve revenue and customer service operations, connect their systems and strengthen IT controls.
         </p>
         <div class="text-xs text-slate-300 font-medium">
           Direct Contact: <a href="mailto:info@mmcloudops.com" class="text-blue-400 hover:underline">info@mmcloudops.com</a>
@@ -180,42 +180,53 @@
       <div>
         <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Navigation</h4>
         <ul class="space-y-2.5 text-xs">
-          <li><a href="/#about" class="hover:text-white transition">About Us</a></li>
-          <li><a href="/#services" class="hover:text-white transition">Services</a></li>
-          <li><a href="/#architecture" class="hover:text-white transition">Architecture Proof</a></li>
-          <li><a href="/#packages" class="hover:text-white transition">Engagement Models</a></li>
-          <li><a href="/careers" class="hover:text-white transition">Careers</a></li>
-          <li><a href="/contact" class="hover:text-white transition">Contact Us</a></li>
+          
+          <li><a href="index.html#about" class="hover:text-white transition">About Us</a></li>
+          <li><a href="services.html" class="hover:text-white transition">Services</a></li>
+          <li><a href="architecture.html" class="hover:text-white transition">Architecture</a></li>
+          <!-- <li><a href="#ecosystem" class="hover:text-white transition">Partner Ecosystem</a></li> -->
+          <li><a href="engagement.html" class="hover:text-white transition">Engagement Models</a></li>
+          <li><a href="https://mmcloudops.com/careers" class="hover:text-white transition">Careers</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
         </ul>
       </div>
       <div>
         <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Services</h4>
         <ul class="space-y-2.5 text-xs">
-          <li><a href="/contact" class="hover:text-white transition">Salesforce Administration</a></li>
-          <li><a href="/contact" class="hover:text-white transition">Customer Service & Case Management</a></li>
-          <li><a href="/contact" class="hover:text-white transition">Salesforce CPQ Engineering</a></li>
-          <li><a href="/contact" class="hover:text-white transition">API & Webhook Integration</a></li>
-          <li><a href="/contact" class="hover:text-white transition">ITGC & Governance Audit</a></li>
-          <li><a href="/contact" class="hover:text-white transition">Contract & Order Form Automation</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Salesforce Administration</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Customer Service & Case Management</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Salesforce CPQ Engineering</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">API & Webhook Integration</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">ITGC & Governance Audit</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Contract & Order Form Automation</a></li>
         </ul>
       </div>
       <div>
         <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">Engagement</h4>
         <ul class="space-y-2.5 text-xs">
-          <li><a href="/contact" class="hover:text-white transition">Fixed-Fee System Audit</a></li>
-          <li><a href="/contact" class="hover:text-white transition">Project Integration Sprint</a></li>
-          <li><a href="/contact" class="hover:text-white transition">Managed Partner Retainer</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Fixed-Fee System Audit</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Project Integration Sprint</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Managed Partner Retainer</a></li>
         </ul>
       </div>
     </div>
-    <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
+    <div class="max-w-7xl mx-auto px-6 pb-6 flex flex-wrap gap-6 text-xs font-semibold text-slate-300"><a class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-slate-700 text-slate-300 hover:text-white hover:bg-blue-600 hover:border-blue-600 transition" aria-label="MM Cloud Operations on LinkedIn" title="LinkedIn" target="_blank" rel="noopener" href="https://www.linkedin.com/company/mm-cloud-ops"><svg class="w-5 h-5" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg></a><a class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-slate-700 text-slate-300 hover:text-white hover:bg-blue-600 hover:border-blue-600 transition" aria-label="MM Cloud Operations on X" title="X" target="_blank" rel="noopener" href="https://x.com/mmcloud_ops"><svg class="w-5 h-5" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg></a><a class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-slate-700 text-slate-300 hover:text-white hover:bg-blue-600 hover:border-blue-600 transition" aria-label="MM Cloud Operations on Instagram" title="Instagram" target="_blank" rel="noopener" href="https://www.instagram.com/mmcloudoperations"><svg class="w-5 h-5" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></div><div class="max-w-7xl mx-auto px-6 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
       <div>&copy; 2026 MM Cloud Operations. All rights reserved.</div>
-      <div>Enterprise Security & Data Confidentiality Assured.</div>
+      <div>Practitioner-led and independent. <a href="privacy.html" class="underline hover:text-white ml-2">Privacy Policy</a></div>
     </div>
     <div class="max-w-7xl mx-auto px-6 pt-5 text-center text-[11px] leading-relaxed text-slate-500">
       All product names mentioned are trademarks of their respective owners. MM Cloud Operations is an independent consultancy, not affiliated with, sponsored by, or endorsed by them.
     </div>
-  </footer>
-
-</body>
-</html>
+  </footer><script>
+    (function () {
+      const btn = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('iconOpen');
+      const iconClose = document.getElementById('iconClose');
+      btn.addEventListener('click', function () {
+        menu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+      });
+    })();
+  </script><script src="assets/logo-animation.js"></script></body></html>
